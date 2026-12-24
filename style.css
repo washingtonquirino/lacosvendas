@@ -143,6 +143,7 @@
       font-weight: 700;
       color: var(--rose-950);
       white-space: nowrap;
+      padding: 5px;
     }
 
     .brand-sub {
