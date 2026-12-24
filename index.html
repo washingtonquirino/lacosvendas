@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lê Laços</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-strip">
+    Feitos à mão sob encomenda • Escolha seus laços e envie o pedido direto no WhatsApp
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#topo" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 12C9.5 8.5 5 6.5 3.5 9C2 11.5 6 14 12 12Z" fill="#FCE7F3" />
+            <path d="M12 12C14.5 8.5 19 6.5 20.5 9C22 11.5 18 14 12 12Z" fill="#FBCFE8" />
+            <path d="M11 12.8L7.5 19.5L10 18.2L12 13.4Z" fill="#F9A8D4" />
+            <path d="M13 12.8L16.5 19.5L14 18.2L12 13.4Z" fill="#F472B6" />
+            <circle cx="12" cy="12" r="2.2" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Ateliê Laço de Rosa</span>
+          <span class="brand-sub">Laços Artesanais</span>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="#paleta">Paleta Rosa</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#como-funciona">Diferenciais</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-header-bag" id="openDrawerHeader" aria-label="Abrir lista de laços">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span id="headerTotalText">R$ 0,00</span>
+          <span class="bag-badge" id="headerCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-media">
+            <img src="images/hero-lacos.jpg" alt="Coleção de laços artesanais em degradê de tons de rosa" />
+            <div class="hero-palette-pill">
+              <span class="swatch-row">
+                <span class="swatch-dot" style="background:#3D0824;"></span>
+                <span class="swatch-dot" style="background:#831843;"></span>
+                <span class="swatch-dot" style="background:#DB2777;"></span>
+                <span class="swatch-dot" style="background:#F472B6;"></span>
+                <span class="swatch-dot" style="background:#FCE7F3;"></span>
+              </span>
+              Degradê Rosa
+            </div>
+          </div>
+
+          <div class="hero-content">
+            <span class="eyebrow">Coleção Encanto em Rosa</span>
+            <h1 class="hero-title">Cada laço conta uma <span>história delicada</span></h1>
+            <p class="hero-desc">
+              Escolha seus modelos favoritos em tons que vão do vinho rosé profundo ao blush pérola. Ao tocar nos cards, o valor soma na hora para você enviar a lista prontinha no WhatsApp.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#catalogo" class="btn-primary">Escolher meus laços</a>
+              <button type="button" class="btn-secondary" id="openDrawerHero">Ver meu pedido</button>
+            </div>
+
+            <div class="hero-steps">
+              <div class="step-mini">
+                <span class="step-num">1</span>
+                <span class="step-label">Toque nos cards</span>
+              </div>
+              <div class="step-mini">
+                <span class="step-num">2</span>
+                <span class="step-label">Some o valor</span>
+              </div>
+              <div class="step-mini">
+                <span class="step-num">3</span>
+                <span class="step-label">Envie no WhatsApp</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PALETA ROSA INTERATIVA -->
+    <section class="palette-section" id="paleta">
+      <div class="container">
+        <div class="palette-bar">
+          <div class="palette-title">
+            <span>Nossa paleta de rosas</span>
+            <span style="font-size:0.7rem;color:var(--rose-600);">Toque para filtrar</span>
+          </div>
+          <div class="palette-swatches">
+            <button type="button" class="palette-chip" data-filter-tone="Vinho Rosé" title="Vinho Rosé" style="background:#5E0F37;"></button>
+            <button type="button" class="palette-chip" data-filter-tone="Framboesa" title="Framboesa Real" style="background:#9D174D;"></button>
+            <button type="button" class="palette-chip" data-filter-tone="Fúcsia" title="Fúcsia Intenso" style="background:#DB2777;"></button>
+            <button type="button" class="palette-chip" data-filter-tone="Rosê Antigo" title="Rosê Antigo" style="background:#D995A8;"></button>
+            <button type="button" class="palette-chip" data-filter-tone="Degradê" title="Degradê Baby" style="background:#F472B6;"></button>
+            <button type="button" class="palette-chip" data-filter-tone="Blush" title="Blush Pérola" style="background:#FBCFE8;"></button>
+          </div>
+          <div class="palette-legend">
+            <span>Mais escuro</span>
+            <span>Tons médios</span>
+            <span>Mais claro</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Nosso Catálogo</h2>
+          <p class="section-subtitle">Selecione quantos laços desejar e personalize o acabamento (bico de pato, faixinha ou xuxinha).</p>
+        </div>
+
+        <div class="controls-wrap">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Buscar por nome, tecido ou tom..." aria-label="Buscar laços" />
+          </div>
+
+          <div class="filter-scroll" id="categoryFilters" role="tablist" aria-label="Filtrar por categoria">
+            <button type="button" class="filter-chip active" data-category="todos">Todos</button>
+            <button type="button" class="filter-chip" data-category="veludo">Veludo & Festa</button>
+            <button type="button" class="filter-chip" data-category="cetim">Cetim & Clássicos</button>
+            <button type="button" class="filter-chip" data-category="organza">Organza & Delicados</button>
+            <button type="button" class="filter-chip" data-category="baby">Linha Baby</button>
+          </div>
+        </div>
+
+        <div class="hint-bar">
+          <span><strong>Dica rápida:</strong> toque em qualquer card para selecionar e acumular no total.</span>
+          <span id="resultsCount">6 modelos</span>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="features-section" id="como-funciona">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="feature-title">Produção Artesanal</div>
+              <div class="feature-desc">Cada laço é montado à mão com acabamento delicado e fitas selecionadas.</div>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div>
+              <div class="feature-title">Do Seu Jeito</div>
+              <div class="feature-desc">Escolha entre bico de pato antideslizante, faixinha de seda ou xuxinha.</div>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="feature-title">Pedido Direto no WhatsApp</div>
+              <div class="feature-desc">Sua lista já vai organizada com modelo, acabamento, quantidade e valor total.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">Ateliê Laço de Rosa</div>
+    <p class="footer-text">Laços feitos com carinho em todas as tonalidades de rosa para deixar cada momento ainda mais especial.</p>
+    <p class="footer-copy">Ateliê Laço de Rosa • Catálogo Interativo</p>
+  </footer>
+
+  <!-- BARRA FLUTUANTE INFERIOR (MOBILE-FIRST) -->
+  <div class="floating-bar" id="floatingBar" aria-live="polite">
+    <div class="floating-inner">
+      <div class="floating-summary">
+        <span class="floating-count" id="barCountText">0 laços selecionados</span>
+        <span class="floating-total" id="barTotalText">R$ 0,00</span>
+      </div>
+      <div class="floating-actions">
+        <button type="button" class="btn-review" id="openDrawerBar">Ver lista</button>
+        <button type="button" class="btn-wpp-bar" id="quickSendWpp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.31-1.95 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          Enviar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL / DRAWER DE REVISÃO E ENVIO NO WHATSAPP -->
+  <div class="drawer-backdrop" id="orderDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3 class="drawer-title" id="drawerHeading">Lista para Produção</h3>
+        <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Fechar">×</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="orderItemsContainer" class="order-list"></div>
+
+        <div class="form-card">
+          <div class="form-card-title">Detalhes do Pedido</div>
+          <div class="field">
+            <label for="customerName">Seu nome</label>
+            <input type="text" id="customerName" placeholder="Ex.: Maria Clara" />
+          </div>
+          <div class="field">
+            <label for="customerNote">Observações (opcional)</label>
+            <textarea id="customerNote" rows="2" placeholder="Ex.: para presente, precisar até sexta-feira..."></textarea>
+          </div>
+
+        </div>
+
+        <div class="form-card">
+          <div class="form-card-title">Prévia da mensagem no WhatsApp</div>
+          <div class="msg-preview" id="messagePreview">Selecione pelo menos um laço no catálogo para gerar a lista automática.</div>
+        </div>
+
+        <button type="button" class="btn-clear-cart" id="clearCartBtn">Limpar todos os itens selecionados</button>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="total-row">
+          <span>Total acumulado</span>
+          <strong id="drawerTotalText">R$ 0,00</strong>
+        </div>
+        <div class="drawer-btn-row">
+          <button type="button" class="btn-secondary" id="copyOrderBtn" style="padding:12px 14px;">Copiar</button>
+          <button type="button" class="btn-send-wpp" id="sendWhatsappBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.31-1.95 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+            </svg>
+            Enviar Lista no WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
