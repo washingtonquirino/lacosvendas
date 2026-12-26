@@ -1,5 +1,5 @@
 /* ==========================================================
-   Infantilize — Lógica da Loja Virtual (HTML/CSS/JS puro)
+   Le Lacos — Lógica da Loja Virtual (HTML/CSS/JS puro)
    Para personalizar o número do WhatsApp, altere abaixo:
    ========================================================== */
 
@@ -153,8 +153,8 @@ const PRODUCTS = [
 
 const INFO_CONTENT = {
   sobre: {
-    title: 'Sobre a Infantilize',
-    text: 'A Infantilize nasceu do carinho pelos detalhes da infância. Cada laço, tiara e faixinha é produzido artesanalmente com fitas selecionadas, acabamentos confortáveis e muito cuidado para acompanhar momentos especiais.'
+    title: 'Sobre a Le Lacos',
+    text: 'A Le Lacos nasceu do carinho pelos detalhes da infância. Cada laço, tiara e faixinha é produzido artesanalmente com fitas selecionadas, acabamentos confortáveis e muito cuidado para acompanhar momentos especiais.'
   },
   envio: {
     title: 'Envios e Prazos',
@@ -166,7 +166,7 @@ const INFO_CONTENT = {
   },
   contato: {
     title: 'Fale Conosco',
-    text: 'Atendemos de segunda a sábado, das 09h às 18h, pelo WhatsApp (83) 99800-7192 ou e-mail contato@infantilize.com.br. Será um prazer ajudar você a escolher os laços ideais!'
+    text: 'Atendemos de segunda a sábado, das 09h às 18h, pelo WhatsApp (83) 99800-7192 ou e-mail contato@lelacos.com.br. Será um prazer ajudar você a escolher os laços ideais!'
   }
 };
 
@@ -182,23 +182,20 @@ const state = {
   cart: [],
   couponCode: null,
   shipping: null,
-  user: null,
   customerName: '',
   modalProductId: null,
   modalFinish: '',
-  modalQty: 1,
-  accountTab: 'login'
+  modalQty: 1
 };
 
 // Helpers de armazenamento seguro
 function loadStorage() {
   try {
-    const saved = JSON.parse(localStorage.getItem('infantilize_state_v1') || 'null');
+    const saved = JSON.parse(localStorage.getItem('le_lacos_state_v1') || 'null');
     if (saved) {
       state.favorites = Array.isArray(saved.favorites) ? saved.favorites : [];
       state.cart = Array.isArray(saved.cart) ? saved.cart : [];
-      state.user = saved.user || null;
-      state.customerName = saved.customerName || (state.user ? state.user.name : '');
+      state.customerName = saved.customerName || '';
     }
   } catch (err) {
     // Fallback silencioso em modo privado ou iframe restrito
@@ -207,10 +204,9 @@ function loadStorage() {
 
 function saveStorage() {
   try {
-    localStorage.setItem('infantilize_state_v1', JSON.stringify({
+    localStorage.setItem('le_lacos_state_v1', JSON.stringify({
       favorites: state.favorites,
       cart: state.cart,
-      user: state.user,
       customerName: state.customerName
     }));
   } catch (err) {
@@ -536,14 +532,6 @@ function resetAllFilters() {
   renderProducts();
 }
 
-function updateAccountUI() {
-  const label = document.getElementById('drawerAccountLabel');
-  if (state.user) {
-    label.textContent = `Olá, ${state.user.name}`;
-  } else {
-    label.textContent = 'Entrar';
-  }
-}
 
 function buildOrderMessage() {
   const { subtotal, discount, shipping, total, qualifiesFree } = getCartTotals();
@@ -553,10 +541,10 @@ function buildOrderMessage() {
   });
 
   const nameInput = document.getElementById('customerNameInput');
-  const customerName = (nameInput ? nameInput.value.trim() : '') || state.customerName || (state.user ? state.user.name : '');
+  const customerName = (nameInput ? nameInput.value.trim() : '') || state.customerName || '';
 
   const parts = [
-    'Olá, *Infantilize*! Gostaria de finalizar meu pedido:'
+    'Olá, *Le Lacos*! Gostaria de finalizar meu pedido:'
   ];
   if (customerName) {
     parts.push(`*Cliente:* ${customerName}`);
@@ -873,39 +861,11 @@ function bindEvents() {
   document.getElementById('floatingWhatsappBtn').addEventListener('click', (e) => {
     const msg = state.cart.length > 0
       ? buildOrderMessage()
-      : 'Olá, Infantilize! Gostaria de tirar uma dúvida sobre os laços.';
+      : 'Olá, Le Lacos! Gostaria de tirar uma dúvida sobre os laços.';
     e.currentTarget.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   });
 
-  // Conta
-  document.getElementById('openAccountBtn').addEventListener('click', () => openModal('accountModal'));
-  document.getElementById('drawerLoginBtn').addEventListener('click', () => openModal('accountModal'));
 
-  document.querySelectorAll('.account-tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      state.accountTab = tab.dataset.tab;
-      document.querySelectorAll('.account-tab').forEach((t) => t.classList.toggle('active', t === tab));
-      const isRegister = state.accountTab === 'register';
-      document.getElementById('nameFieldGroup').hidden = !isRegister;
-      document.getElementById('accountSubmitBtn').textContent = isRegister ? 'Criar conta' : 'Entrar';
-    });
-  });
-
-  document.getElementById('accountForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const email = document.getElementById('accountEmail').value.trim();
-    const rawName = document.getElementById('accountName').value.trim();
-    const displayName = rawName || email.split('@')[0];
-
-    state.user = { name: displayName, email };
-    saveStorage();
-    state.customerName = displayName;
-    const cni = document.getElementById('customerNameInput');
-    if (cni) cni.value = displayName;
-    updateAccountUI();
-    document.getElementById('accountModal').hidden = true;
-    showToast(`Bem-vinda, ${displayName}!`);
-  });
 
   // Rodapé institucional
   document.querySelectorAll('[data-info-modal]').forEach((btn) => {
@@ -925,6 +885,5 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCategories();
   renderProducts();
   renderCart();
-  updateAccountUI();
   bindEvents();
 });

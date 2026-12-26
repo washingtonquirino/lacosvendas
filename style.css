@@ -1,5 +1,5 @@
 /* ==========================================================
-   Infantilize — Loja Virtual Responsiva (Mobile & Desktop)
+   Le Lacos — Loja Virtual Responsiva (Mobile & Desktop)
    Paleta fiel às capturas: creme suave, rosa blush e dourado
    ========================================================== */
 
@@ -952,24 +952,7 @@ button {
   opacity: 0.7;
 }
 
-.drawer-footer {
-  border-top: 1px solid var(--border);
-  padding: 14px 18px;
-  background: var(--bg-drawer);
-}
 
-.drawer-login-btn {
-  width: 100%;
-  border: none;
-  background: none;
-  color: var(--gold);
-  font-size: 0.95rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 2px;
-}
 
 /* Carrinho */
 .cart-free-shipping {
@@ -1366,36 +1349,9 @@ button {
   cursor: pointer;
 }
 
-.account-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--bg-cream);
-  padding: 4px;
-  border-radius: var(--radius-pill);
-  margin-bottom: 16px;
-}
 
-.account-tab {
-  border: none;
-  background: transparent;
-  padding: 8px;
-  border-radius: var(--radius-pill);
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
 
-.account-tab.active {
-  background: #fff;
-  color: var(--gold-dark);
-  box-shadow: var(--shadow-sm);
-}
 
-.form-hint {
-  margin: 0 0 14px;
-  font-size: 0.74rem;
-  color: var(--text-muted);
-}
 
 /* Toast */
 .toast-container {
