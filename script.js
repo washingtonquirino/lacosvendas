@@ -1,627 +1,930 @@
-// ============================================
-    // CATÁLOGO DE LAÇOS
-    // ============================================
-    const PRODUCTS = [
-      {
-        id: 'princesa-veludo',
-        name: 'Laço Princesa Veludo',
-        category: 'veludo',
-        toneLabel: 'Vinho Rosé',
-        toneKey: 'Vinho Rosé',
-        toneColor: '#5E0F37',
-        size: '10 cm',
-        price: 28.90,
-        badge: 'Mais pedido',
-        description: 'Veludo macio em tom vinho rosé profundo com miolo bordado em minipérolas.',
-        image: 'images/princesa-veludo.jpg'
-      },
-      {
-        id: 'festa-rubi',
-        name: 'Laço Festa Glamour Rubi',
-        category: 'veludo',
-        toneLabel: 'Framboesa Real',
-        toneKey: 'Framboesa',
-        toneColor: '#9D174D',
-        size: '12 cm',
-        price: 36.50,
-        badge: 'Edição Festa',
-        description: 'Modelo estruturado em veludo e babado de tule framboesa com brilho de cristais.',
-        image: 'images/festa-rubi.jpg'
-      },
-      {
-        id: 'cetim-fucsia',
-        name: 'Laço Cetim Duplo Fúcsia',
-        category: 'cetim',
-        toneLabel: 'Fúcsia Intenso',
-        toneKey: 'Fúcsia',
-        toneColor: '#DB2777',
-        size: '11 cm + pontas',
-        price: 22.00,
-        badge: 'Destaque',
-        description: 'Cetim acetinado de brilho suave com camadas duplas e pontas longas e fluidas.',
-        image: 'images/cetim-fucsia.jpg'
-      },
-      {
-        id: 'gorgurao-rose',
-        name: 'Laço Boutique Rosê',
-        category: 'cetim',
-        toneLabel: 'Rosê Antigo',
-        toneKey: 'Rosê Antigo',
-        toneColor: '#D995A8',
-        size: '9,5 cm',
-        price: 18.50,
-        badge: 'Clássico',
-        description: 'Fita de gorgurão encorpada em tom rosê antigo com pesponto dourado sutil.',
-        image: 'images/gorgurao-rose.jpg'
-      },
-      {
-        id: 'trio-baby',
-        name: 'Kit Trio Baby Nuvem',
-        category: 'baby',
-        toneLabel: 'Degradê Baby',
-        toneKey: 'Degradê',
-        toneColor: '#F472B6',
-        size: '3 un. (5,5 cm)',
-        price: 34.00,
-        badge: 'Kit com 3',
-        description: 'Três mini laços leves em linho misto degradê rosa sobre faixinha confortável.',
-        image: 'images/trio-baby.jpg'
-      },
-      {
-        id: 'organza-cerejeira',
-        name: 'Laço Organza Cerejeira',
-        category: 'organza',
-        toneLabel: 'Blush Pérola',
-        toneKey: 'Blush',
-        toneColor: '#FBCFE8',
-        size: '10,5 cm',
-        price: 25.00,
-        badge: 'Delicado',
-        description: 'Organza translúcida em rosa blush claríssimo com miolo de pérolas delicadas.',
-        image: 'images/organza-cerejeira.jpg'
-      }
-    ];
+/* ==========================================================
+   Infantilize — Lógica da Loja Virtual (HTML/CSS/JS puro)
+   Para personalizar o número do WhatsApp, altere abaixo:
+   ========================================================== */
 
-    const FINISH_OPTIONS = ['Bico de pato', 'Faixinha', 'Xuxinha'];
+const WHATSAPP_NUMBER = '5583998007192'; // DDI + DDD + número (sem espaços ou traços)
+const FREE_SHIPPING_THRESHOLD = 150;
+const COUPONS = {
+  PRIMEIRA10: { type: 'percent', value: 10, label: '10% de desconto (1ª compra)' },
+  LACOS15: { type: 'percent', value: 15, label: '15% de desconto especial' }
+};
 
-    // ============================================
-    // ESTADO DA APLICAÇÃO
-    // ============================================
-    const STORAGE_KEY = 'atelie_laco_rosa_state_v1';
-    let state = {
-      selected: {}, // { productId: { qty: number, finish: string } }
-      activeCategory: 'todos',
-      activeTone: null,
-      search: '',
-      customerName: '',
-      customerNote: '',
-      storePhone: '5583998007192'
-    };
+// Categorias fiéis ao menu lateral da captura de tela
+const CATEGORIES = [
+  'Todos',
+  'Clipes Divertidos',
+  'Coleção Copa - Laços do Hexa',
+  'Coleção Festas',
+  'Escolar',
+  'Faixinhas',
+  'Kits RN',
+  'Laços',
+  'Linha Baby - Bico de Pato',
+  'Parzinhos',
+  'Tiaras',
+  'Trio de Laços P',
+  'Xuxinhas Divertidas'
+];
 
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && typeof parsed === 'object') {
-            state.selected = parsed.selected || {};
-            state.customerName = parsed.customerName || '';
-            state.customerNote = parsed.customerNote || '';
-          }
-        }
-      } catch (e) {
-        // Ignora erro de storage em ambiente restrito
-      }
+// Catálogo inicial com as fotos geradas em images/
+const PRODUCTS = [
+  {
+    id: 'laco-perola-neve',
+    name: 'Laço Branco Organza Pérola 7cm',
+    category: 'Laços',
+    price: 24.90,
+    badge: 'Novidade',
+    image: 'images/laco-branco-perola.jpg',
+    description: 'Laço delicado em cetim e organza branca com miolo cravejado de pérolas e strass prateado. Ideal para batizados, festas e ocasiões especiais.',
+    finishes: ['Bico de pato', 'Faixinha RN', 'Xuxinha']
+  },
+  {
+    id: 'laco-marinho-veludo',
+    name: 'Laço Azul Marinho Veludo Cristal',
+    category: 'Escolar',
+    price: 22.90,
+    badge: 'Mais vendido',
+    image: 'images/laco-azul-marinho.jpg',
+    description: 'Confeccionado em veludo azul marinho macio com detalhe central de strass. Versátil para o uniforme escolar ou passeios.',
+    finishes: ['Bico de pato', 'Faixinha RN', 'Tiara']
+  },
+  {
+    id: 'laco-preto-coracao',
+    name: 'Laço Preto Veludo Pontas Longas',
+    category: 'Coleção Festas',
+    price: 29.90,
+    badge: 'Destaque',
+    image: 'images/laco-preto-veludo.jpg',
+    description: 'Elegante laço em veludo preto com pontas alongadas e pingente de coração cravejado em strass prateado.',
+    finishes: ['Bico de pato', 'Xuxinha']
+  },
+  {
+    id: 'trio-lacos-rosa',
+    name: 'Trio de Laços P Tons de Rosa',
+    category: 'Trio de Laços P',
+    price: 34.90,
+    badge: 'Kit',
+    image: 'images/trio-lacos-rosa.jpg',
+    description: 'Conjunto com 3 laços em fita de gorgurão nos tons rosa bebê, rosé antigo e rosa pink. Ótima opção para combinar looks.',
+    finishes: ['Bico de pato', 'Faixinha RN']
+  },
+  {
+    id: 'laco-vermelho-festa',
+    name: 'Laço Vermelho Veludo Festas',
+    category: 'Coleção Festas',
+    price: 26.90,
+    badge: 'Festas',
+    image: 'images/laco-vermelho-festa.jpg',
+    description: 'Veludo vermelho vibrante com centro em strass prateado. Um clássico encantador para Natal, Ano Novo e ensaios fotográficos.',
+    finishes: ['Bico de pato', 'Faixinha RN', 'Tiara']
+  },
+  {
+    id: 'tiara-prata-perolas',
+    name: 'Tiara Infantil Prata com Pérolas',
+    category: 'Tiaras',
+    price: 42.90,
+    badge: 'Luxo',
+    image: 'images/tiara-prata-perola.jpg',
+    description: 'Tiara metálica leve e confortável revestida com flores de pérolas e cristais prateados. Perfeita para daminhas e festas.',
+    finishes: ['Tiara']
+  },
+  {
+    id: 'kit-faixinhas-rn',
+    name: 'Kit RN Faixinhas Renda & Veludo',
+    category: 'Kits RN',
+    price: 36.90,
+    badge: 'RN',
+    image: 'images/faixinha-baby-rn.jpg',
+    description: 'Par de faixinhas RN em meia de seda supermacia: um mini laço em renda marfim e outro em veludo vermelho com pingente dourado.',
+    finishes: ['Faixinha RN']
+  },
+  {
+    id: 'parzinho-rosa-baby',
+    name: 'Parzinho Linha Baby Bico de Pato',
+    category: 'Linha Baby - Bico de Pato',
+    price: 19.90,
+    badge: 'Baby',
+    image: 'images/trio-lacos-rosa.jpg',
+    description: 'Mini laços no bico de pato totalmente forrado com borrachinha antideslizante para segurar até nos cabelinhos mais finos.',
+    finishes: ['Bico de pato', 'Faixinha RN']
+  },
+  {
+    id: 'faixinha-branca-batizado',
+    name: 'Faixinha Branca Cetim & Pérolas',
+    category: 'Faixinhas',
+    price: 25.90,
+    badge: 'Delicado',
+    image: 'images/laco-branco-perola.jpg',
+    description: 'Faixinha confortável em meia de seda com laço branco em organza e acabamento em pérolas naturais.',
+    finishes: ['Faixinha RN', 'Bico de pato']
+  },
+  {
+    id: 'parzinho-festas-veludo',
+    name: 'Parzinho Festas Vermelho & Prata',
+    category: 'Parzinhos',
+    price: 28.90,
+    badge: 'Promo',
+    image: 'images/laco-vermelho-festa.jpg',
+    description: 'Dupla de laços vermelhos para maria-chiquinha com detalhe brilhante em strass prateado.',
+    finishes: ['Bico de pato', 'Xuxinha']
+  },
+  {
+    id: 'xuxinha-preta-coracao',
+    name: 'Xuxinha Divertida Veludo Coração',
+    category: 'Xuxinhas Divertidas',
+    price: 18.90,
+    badge: 'Novidade',
+    image: 'images/laco-preto-veludo.jpg',
+    description: 'Elástico macio que não puxa o cabelo, acompanhado de laço em veludo preto com mini coração brilhante.',
+    finishes: ['Xuxinha', 'Bico de pato']
+  },
+  {
+    id: 'clipe-marinho-brilho',
+    name: 'Clipe Divertido Marinho Strass',
+    category: 'Clipes Divertidos',
+    price: 17.90,
+    badge: 'Clássico',
+    image: 'images/laco-azul-marinho.jpg',
+    description: 'Hair clip leve em veludo azul marinho com aplique de brilho delicado para o dia a dia ou escola.',
+    finishes: ['Bico de pato']
+  }
+];
+
+const INFO_CONTENT = {
+  sobre: {
+    title: 'Sobre a Infantilize',
+    text: 'A Infantilize nasceu do carinho pelos detalhes da infância. Cada laço, tiara e faixinha é produzido artesanalmente com fitas selecionadas, acabamentos confortáveis e muito cuidado para acompanhar momentos especiais.'
+  },
+  envio: {
+    title: 'Envios e Prazos',
+    text: 'O prazo de produção artesanal é de até 3 dias úteis após a confirmação do pedido. Enviamos para todo o Brasil via Correios e oferecemos frete grátis em compras acima de R$ 150,00.'
+  },
+  trocas: {
+    title: 'Política de Trocas',
+    text: 'Você pode solicitar troca em até 7 dias corridos após o recebimento, desde que a peça esteja sem sinais de uso e na embalagem original. Fale conosco pelo WhatsApp para agilizar o atendimento.'
+  },
+  contato: {
+    title: 'Fale Conosco',
+    text: 'Atendemos de segunda a sábado, das 09h às 18h, pelo WhatsApp (83) 99800-7192 ou e-mail contato@infantilize.com.br. Será um prazer ajudar você a escolher os laços ideais!'
+  }
+};
+
+// Estado da aplicação (salvo localmente com try/catch)
+const state = {
+  category: 'Todos',
+  search: '',
+  sort: 'featured',
+  finishFilter: 'all',
+  onlyFavorites: false,
+  maxPrice: 80,
+  favorites: [],
+  cart: [],
+  couponCode: null,
+  shipping: null,
+  user: null,
+  customerName: '',
+  modalProductId: null,
+  modalFinish: '',
+  modalQty: 1,
+  accountTab: 'login'
+};
+
+// Helpers de armazenamento seguro
+function loadStorage() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('infantilize_state_v1') || 'null');
+    if (saved) {
+      state.favorites = Array.isArray(saved.favorites) ? saved.favorites : [];
+      state.cart = Array.isArray(saved.cart) ? saved.cart : [];
+      state.user = saved.user || null;
+      state.customerName = saved.customerName || (state.user ? state.user.name : '');
     }
+  } catch (err) {
+    // Fallback silencioso em modo privado ou iframe restrito
+  }
+}
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          selected: state.selected,
-          customerName: state.customerName,
-          customerNote: state.customerNote
-        }));
-      } catch (e) {
-        // Ignora erro de storage em ambiente restrito
-      }
-    }
+function saveStorage() {
+  try {
+    localStorage.setItem('infantilize_state_v1', JSON.stringify({
+      favorites: state.favorites,
+      cart: state.cart,
+      user: state.user,
+      customerName: state.customerName
+    }));
+  } catch (err) {
+    // Ignora caso localStorage esteja bloqueado
+  }
+}
 
-    // ============================================
-    // UTILITÁRIOS
-    // ============================================
-    function formatBRL(value) {
-      return Number(value || 0).toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-      });
-    }
+function formatBRL(value) {
+  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
 
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-    }
+function showToast(message) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.remove();
+  }, 2400);
+}
 
-    function getCartStats() {
-      let totalQty = 0;
-      let totalValue = 0;
-      const items = [];
+// Renderização das categorias (pills + menu lateral)
+function renderCategories() {
+  const pillsEl = document.getElementById('categoryPills');
+  const drawerNav = document.getElementById('drawerNav');
 
-      Object.keys(state.selected).forEach((id) => {
-        const entry = state.selected[id];
-        const product = PRODUCTS.find((p) => p.id === id);
-        if (product && entry && entry.qty > 0) {
-          const subtotal = product.price * entry.qty;
-          totalQty += entry.qty;
-          totalValue += subtotal;
-          items.push({
-            product,
-            qty: entry.qty,
-            finish: entry.finish || FINISH_OPTIONS[0],
-            subtotal
-          });
-        }
-      });
+  pillsEl.innerHTML = CATEGORIES.map((cat) => `
+    <button type="button" class="category-pill ${state.category === cat ? 'active' : ''}" data-category="${cat}">
+      ${cat}
+    </button>
+  `).join('');
 
-      return { totalQty, totalValue, items };
-    }
+  const chevron = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
 
-    function buildWhatsappMessage() {
-      const { totalQty, totalValue, items } = getCartStats();
-      if (items.length === 0) {
-        return '';
-      }
+  drawerNav.innerHTML = `
+    <button type="button" class="drawer-link ${state.category === 'Todos' ? 'active' : ''}" data-category="Todos">
+      <span>Home</span>
+    </button>
+    <button type="button" class="drawer-link" data-category="Todos" data-scroll="catalogo">
+      <span>Produtos</span>
+    </button>
+    ${CATEGORIES.filter((c) => c !== 'Todos').map((cat) => `
+      <button type="button" class="drawer-link ${state.category === cat ? 'active' : ''}" data-category="${cat}">
+        <span>${cat}</span>
+        ${chevron}
+      </button>
+    `).join('')}
+  `;
 
-      const lines = [
-        'Olá! Gostaria de fazer uma encomenda de laços no Ateliê Laço de Rosa:',
-        ''
-      ];
+  document.querySelectorAll('.desktop-nav-link').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.navCategory === state.category);
+  });
+}
 
-      items.forEach((item, idx) => {
-        lines.push(
-          `${idx + 1}. ${item.qty}x ${item.product.name} (${item.product.toneLabel}) — ${item.finish} — ${formatBRL(item.subtotal)}`
-        );
-      });
+// Filtragem e ordenação
+function getFilteredProducts() {
+  const q = state.search.trim().toLowerCase();
 
-      lines.push('');
-      lines.push(`Total de itens: ${totalQty}`);
-      lines.push(`Valor total: ${formatBRL(totalValue)}`);
+  let list = PRODUCTS.filter((p) => {
+    if (state.category !== 'Todos' && p.category !== state.category) return false;
+    if (q && !`${p.name} ${p.category} ${p.description}`.toLowerCase().includes(q)) return false;
+    if (state.finishFilter !== 'all' && !p.finishes.includes(state.finishFilter)) return false;
+    if (state.onlyFavorites && !state.favorites.includes(p.id)) return false;
+    if (p.price > state.maxPrice) return false;
+    return true;
+  });
 
-      if (state.customerName.trim()) {
-        lines.push(`Nome: ${state.customerName.trim()}`);
-      }
-      if (state.customerNote.trim()) {
-        lines.push(`Observações: ${state.customerNote.trim()}`);
-      }
+  if (state.sort === 'price_asc') list = list.slice().sort((a, b) => a.price - b.price);
+  if (state.sort === 'price_desc') list = list.slice().sort((a, b) => b.price - a.price);
+  if (state.sort === 'name_asc') list = list.slice().sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
 
-      lines.push('');
-      lines.push('Pode confirmar o prazo de produção?');
+  return list;
+}
 
-      return lines.join('\n');
-    }
+// Renderização da vitrine de produtos
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const empty = document.getElementById('emptyState');
+  const title = document.getElementById('catalogTitle');
+  const count = document.getElementById('catalogCount');
+  const resetChip = document.getElementById('resetFiltersBtn');
 
-    function openWhatsappOrder() {
-      const msg = buildWhatsappMessage();
-      if (!msg) {
-        showToast('Selecione pelo menos um laço primeiro');
-        return;
-      }
+  const items = getFilteredProducts();
+  title.textContent = state.category === 'Todos' ? 'Todos os produtos' : state.category;
+  count.textContent = `${items.length} ${items.length === 1 ? 'produto' : 'produtos'}`;
 
-      const rawPhone = '5583998007192';
+  const hasFilters = state.category !== 'Todos' || state.search.trim() !== '' || state.finishFilter !== 'all' || state.onlyFavorites || state.maxPrice < 80 || state.sort !== 'featured';
+  resetChip.hidden = !hasFilters;
 
-      const url = `https://wa.me/${rawPhone}?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-      showToast('Abrindo lista no WhatsApp...');
-    }
+  if (items.length === 0) {
+    grid.innerHTML = '';
+    empty.hidden = false;
+    return;
+  }
 
-    function copyOrderText() {
-      const msg = buildWhatsappMessage();
-      if (!msg) {
-        showToast('Nada selecionado para copiar');
-        return;
-      }
+  empty.hidden = true;
+  grid.innerHTML = items.map((p) => {
+    const isFav = state.favorites.includes(p.id);
+    return `
+      <article class="product-card" data-product-id="${p.id}">
+        <div class="product-media" data-action="view" data-id="${p.id}">
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
+          ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+          <button type="button" class="fav-btn ${isFav ? 'is-fav' : ''}" data-action="fav" data-id="${p.id}" aria-label="${isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-4.5-9.5-9C.7 8.4 2.7 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 4.1 0 6.1 3.9 4.3 7.5-2.5 4.5-9.5 9-9.5 9z"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="product-body">
+          <h3 class="product-name" data-action="view" data-id="${p.id}">${p.name}</h3>
+          <p class="product-price">${formatBRL(p.price)}</p>
+          <button type="button" class="product-buy-btn" data-action="buy" data-id="${p.id}">Comprar</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(msg)
-          .then(() => showToast('Lista copiada!'))
-          .catch(() => fallbackCopy(msg));
-      } else {
-        fallbackCopy(msg);
-      }
-    }
+// Carrinho
+function getCartTotals() {
+  const subtotal = state.cart.reduce((sum, item) => {
+    const product = PRODUCTS.find((p) => p.id === item.id);
+    return product ? sum + product.price * item.qty : sum;
+  }, 0);
 
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Lista copiada!');
-      } catch (e) {
-        showToast('Não foi possível copiar');
-      }
-      document.body.removeChild(ta);
-    }
+  let discount = 0;
+  if (state.couponCode && COUPONS[state.couponCode]) {
+    discount = subtotal * (COUPONS[state.couponCode].value / 100);
+  }
 
-    // ============================================
-    // RENDERIZAÇÃO
-    // ============================================
-    function getFilteredProducts() {
-      const term = state.search.trim().toLowerCase();
-      return PRODUCTS.filter((p) => {
-        const matchCat = state.activeCategory === 'todos' || p.category === state.activeCategory;
-        const matchTone = !state.activeTone || p.toneKey === state.activeTone;
-        const matchSearch = !term ||
-          p.name.toLowerCase().includes(term) ||
-          p.toneLabel.toLowerCase().includes(term) ||
-          p.description.toLowerCase().includes(term);
-        return matchCat && matchTone && matchSearch;
-      });
-    }
+  const afterDiscount = Math.max(0, subtotal - discount);
+  const qualifiesFree = subtotal >= FREE_SHIPPING_THRESHOLD;
+  const shipping = state.shipping === null ? 0 : (qualifiesFree ? 0 : state.shipping.value);
+  const total = afterDiscount + shipping;
+  const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
 
-    function renderCatalog() {
-      const grid = document.getElementById('productGrid');
-      const filtered = getFilteredProducts();
-      const countEl = document.getElementById('resultsCount');
+  return { subtotal, discount, shipping, total, count, qualifiesFree };
+}
 
-      if (state.activeTone) {
-        countEl.textContent = `${filtered.length} modelo(s) • Tom: ${state.activeTone}`;
-      } else {
-        countEl.textContent = `${filtered.length} modelo(s)`;
-      }
+function renderCart() {
+  const { subtotal, discount, shipping, total, count, qualifiesFree } = getCartTotals();
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="empty-state">
-            <p style="font-weight:700;margin-bottom:8px;">Nenhum laço encontrado para esse filtro.</p>
-            <button type="button" class="btn-secondary" id="resetFiltersBtn">Mostrar todos os laços</button>
+  document.getElementById('cartBadge').textContent = count;
+  document.getElementById('cartDrawerCount').textContent = count;
+
+  const progressText = document.getElementById('shippingProgressText');
+  const progressFill = document.getElementById('shippingProgressFill');
+  if (qualifiesFree) {
+    progressText.textContent = 'Parabéns! Você ganhou frete grátis!';
+    progressFill.style.width = '100%';
+  } else {
+    const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+    const pct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+    progressText.textContent = `Faltam ${formatBRL(remaining)} para frete grátis!`;
+    progressFill.style.width = `${pct}%`;
+  }
+
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+
+  if (state.cart.length === 0) {
+    itemsEl.innerHTML = `<div class="cart-empty-msg"><p>Sua sacola está vazia.</p><p>Escolha um laço bem lindo para começar!</p></div>`;
+    footerEl.hidden = true;
+    return;
+  }
+
+  footerEl.hidden = false;
+  itemsEl.innerHTML = state.cart.map((item) => {
+    const p = PRODUCTS.find((prod) => prod.id === item.id);
+    if (!p) return '';
+    const key = `${item.id}__${item.finish}`;
+    return `
+      <div class="cart-item">
+        <img src="${p.image}" alt="${p.name}" class="cart-item-img">
+        <div class="cart-item-info">
+          <p class="cart-item-name">${p.name}</p>
+          <p class="cart-item-finish">Acabamento: ${item.finish}</p>
+          <p class="cart-item-price">${formatBRL(p.price * item.qty)}</p>
+          <div class="cart-item-actions">
+            <div class="qty-stepper">
+              <button type="button" data-cart-action="dec" data-key="${key}" aria-label="Diminuir">&minus;</button>
+              <span>${item.qty}</span>
+              <button type="button" data-cart-action="inc" data-key="${key}" aria-label="Aumentar">+</button>
+            </div>
+            <button type="button" class="remove-item-btn" data-cart-action="remove" data-key="${key}">Remover</button>
           </div>
-        `;
-        const resetBtn = document.getElementById('resetFiltersBtn');
-        if (resetBtn) {
-          resetBtn.addEventListener('click', () => {
-            state.activeCategory = 'todos';
-            state.activeTone = null;
-            state.search = '';
-            document.getElementById('searchInput').value = '';
-            syncFilterChips();
-            renderCatalog();
-          });
-        }
-        return;
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('cartSubtotal').textContent = formatBRL(subtotal);
+
+  const discountRow = document.getElementById('discountRow');
+  if (discount > 0) {
+    discountRow.hidden = false;
+    document.getElementById('cartDiscount').textContent = `- ${formatBRL(discount)}`;
+  } else {
+    discountRow.hidden = true;
+  }
+
+  const shippingRow = document.getElementById('shippingRow');
+  if (state.shipping !== null) {
+    shippingRow.hidden = false;
+    document.getElementById('cartShipping').textContent = qualifiesFree ? 'Grátis' : formatBRL(shipping);
+  } else {
+    shippingRow.hidden = true;
+  }
+
+  document.getElementById('cartTotal').textContent = formatBRL(total);
+}
+
+function addToCart(productId, finish, qty = 1) {
+  const product = PRODUCTS.find((p) => p.id === productId);
+  if (!product) return;
+
+  const chosenFinish = finish || product.finishes[0];
+  const existing = state.cart.find((item) => item.id === productId && item.finish === chosenFinish);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    state.cart.push({ id: productId, finish: chosenFinish, qty });
+  }
+
+  saveStorage();
+  renderCart();
+  showToast('Adicionado à sacola!');
+}
+
+function toggleFavorite(productId) {
+  const idx = state.favorites.indexOf(productId);
+  if (idx >= 0) {
+    state.favorites.splice(idx, 1);
+    showToast('Removido dos favoritos');
+  } else {
+    state.favorites.push(productId);
+    showToast('Salvo nos favoritos!');
+  }
+  saveStorage();
+  renderProducts();
+}
+
+// Drawers e Modais
+function openDrawer(drawerId) {
+  closeAllOverlays();
+  const drawer = document.getElementById(drawerId);
+  drawer.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+  document.getElementById('backdrop').hidden = false;
+}
+
+function closeAllOverlays() {
+  document.querySelectorAll('.nav-drawer, .cart-drawer').forEach((el) => {
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+  });
+  document.getElementById('backdrop').hidden = true;
+  document.querySelectorAll('.modal').forEach((m) => {
+    m.hidden = true;
+  });
+}
+
+function openModal(modalId) {
+  closeAllOverlays();
+  document.getElementById(modalId).hidden = false;
+}
+
+function openProductModal(productId) {
+  const p = PRODUCTS.find((item) => item.id === productId);
+  if (!p) return;
+
+  state.modalProductId = p.id;
+  state.modalFinish = p.finishes[0];
+  state.modalQty = 1;
+
+  document.getElementById('productModalImg').src = p.image;
+  document.getElementById('productModalImg').alt = p.name;
+  document.getElementById('productModalBadge').textContent = p.badge || '';
+  document.getElementById('productModalBadge').hidden = !p.badge;
+  document.getElementById('productModalCat').textContent = p.category;
+  document.getElementById('productModalTitle').textContent = p.name;
+  document.getElementById('productModalPrice').textContent = formatBRL(p.price);
+  document.getElementById('productModalDesc').textContent = p.description;
+  document.getElementById('modalQtyValue').textContent = '1';
+
+  const finishesEl = document.getElementById('productFinishOptions');
+  finishesEl.innerHTML = p.finishes.map((fin, idx) => `
+    <button type="button" class="finish-option ${idx === 0 ? 'active' : ''}" data-finish="${fin}">${fin}</button>
+  `).join('');
+
+  openModal('productModal');
+}
+
+function selectCategory(cat, shouldScroll = true) {
+  state.category = cat;
+  renderCategories();
+  renderProducts();
+  closeAllOverlays();
+  if (shouldScroll) {
+    document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function resetAllFilters() {
+  state.category = 'Todos';
+  state.search = '';
+  state.sort = 'featured';
+  state.finishFilter = 'all';
+  state.onlyFavorites = false;
+  state.maxPrice = 80;
+
+  document.getElementById('searchInput').value = '';
+  document.getElementById('clearSearchBtn').hidden = true;
+  document.getElementById('sortSelect').value = 'featured';
+  document.getElementById('finishFilterSelect').value = 'all';
+  document.getElementById('onlyFavoritesCheckbox').checked = false;
+  document.getElementById('maxPriceRange').value = '80';
+  document.getElementById('maxPriceValue').textContent = formatBRL(80);
+
+  renderCategories();
+  renderProducts();
+}
+
+function updateAccountUI() {
+  const label = document.getElementById('drawerAccountLabel');
+  if (state.user) {
+    label.textContent = `Olá, ${state.user.name}`;
+  } else {
+    label.textContent = 'Entrar';
+  }
+}
+
+function buildOrderMessage() {
+  const { subtotal, discount, shipping, total, qualifiesFree } = getCartTotals();
+  const lines = state.cart.map((item) => {
+    const p = PRODUCTS.find((prod) => prod.id === item.id);
+    return `• ${item.qty}x ${p.name} (${item.finish}) — ${formatBRL(p.price * item.qty)}`;
+  });
+
+  const nameInput = document.getElementById('customerNameInput');
+  const customerName = (nameInput ? nameInput.value.trim() : '') || state.customerName || (state.user ? state.user.name : '');
+
+  const parts = [
+    'Olá, *Infantilize*! Gostaria de finalizar meu pedido:'
+  ];
+  if (customerName) {
+    parts.push(`*Cliente:* ${customerName}`);
+  }
+  parts.push('', ...lines, '', `Subtotal: ${formatBRL(subtotal)}`);
+
+  if (discount > 0) {
+    parts.push(`Desconto (${state.couponCode}): -${formatBRL(discount)}`);
+  }
+  if (state.shipping !== null) {
+    parts.push(`Frete estimado: ${qualifiesFree ? 'Grátis' : formatBRL(shipping)}`);
+  }
+  parts.push(`*Total: ${formatBRL(total)}*`);
+  return parts.join('\n');
+}
+
+function sendOrderToWhatsApp() {
+  if (state.cart.length === 0) {
+    showToast('Sua sacola está vazia');
+    return;
+  }
+
+  const nameInput = document.getElementById('customerNameInput');
+  const nameFeedback = document.getElementById('customerNameFeedback');
+  const customerName = nameInput ? nameInput.value.trim() : '';
+
+  if (!customerName) {
+    if (nameInput) {
+      nameInput.classList.add('input-error');
+      nameInput.focus();
+    }
+    if (nameFeedback) {
+      nameFeedback.hidden = false;
+      nameFeedback.textContent = 'Por favor, informe seu nome antes de enviar o pedido.';
+    }
+    showToast('Informe seu nome para finalizar');
+    return;
+  }
+
+  state.customerName = customerName;
+  saveStorage();
+  if (nameInput) nameInput.classList.remove('input-error');
+  if (nameFeedback) nameFeedback.hidden = true;
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderMessage())}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+  showToast('Redirecionando para o WhatsApp...');
+}
+
+// Eventos
+function bindEvents() {
+  // Menu e Carrinho
+  document.getElementById('openMenuBtn').addEventListener('click', () => openDrawer('navDrawer'));
+  document.getElementById('closeMenuBtn').addEventListener('click', closeAllOverlays);
+  document.getElementById('openCartBtn').addEventListener('click', () => openDrawer('cartDrawer'));
+  document.getElementById('closeCartBtn').addEventListener('click', closeAllOverlays);
+  document.getElementById('backdrop').addEventListener('click', closeAllOverlays);
+
+  // Fechar modais
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.getElementById(btn.dataset.closeModal).hidden = true;
+    });
+  });
+
+  document.querySelectorAll('.modal').forEach((modal) => {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.hidden = true;
+    });
+  });
+
+  // Escape fecha tudo
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllOverlays();
+  });
+
+  // Logo e CTAs do hero
+  document.getElementById('logoLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    resetAllFilters();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('heroShopBtn').addEventListener('click', () => selectCategory('Todos', true));
+  document.getElementById('heroFestasBtn').addEventListener('click', () => selectCategory('Coleção Festas', true));
+
+  // Categorias (pills, menu lateral e desktop nav)
+  document.getElementById('categoryPills').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-category]');
+    if (btn) selectCategory(btn.dataset.category, false);
+  });
+
+  document.getElementById('drawerNav').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-category]');
+    if (btn) selectCategory(btn.dataset.category, true);
+  });
+
+  document.querySelectorAll('.desktop-nav-link').forEach((btn) => {
+    btn.addEventListener('click', () => selectCategory(btn.dataset.navCategory, true));
+  });
+
+  // Busca
+  const searchPanel = document.getElementById('searchPanel');
+  const searchInput = document.getElementById('searchInput');
+  const toggleSearchBtn = document.getElementById('toggleSearchBtn');
+  const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+  toggleSearchBtn.addEventListener('click', () => {
+    const willOpen = searchPanel.hidden;
+    searchPanel.hidden = !willOpen;
+    toggleSearchBtn.setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) searchInput.focus();
+  });
+
+  document.getElementById('closeSearchBtn').addEventListener('click', () => {
+    searchPanel.hidden = true;
+    toggleSearchBtn.setAttribute('aria-expanded', 'false');
+  });
+
+  searchInput.addEventListener('input', () => {
+    state.search = searchInput.value;
+    clearSearchBtn.hidden = !searchInput.value;
+    renderProducts();
+  });
+
+  clearSearchBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    state.search = '';
+    clearSearchBtn.hidden = true;
+    renderProducts();
+    searchInput.focus();
+  });
+
+  // Interações nos cards de produto
+  document.getElementById('productsGrid').addEventListener('click', (e) => {
+    const actionBtn = e.target.closest('[data-action]');
+    if (!actionBtn) return;
+
+    const { action, id } = actionBtn.dataset;
+    if (action === 'fav') {
+      e.stopPropagation();
+      toggleFavorite(id);
+    } else if (action === 'buy') {
+      addToCart(id, null, 1);
+      openDrawer('cartDrawer');
+    } else if (action === 'view') {
+      openProductModal(id);
+    }
+  });
+
+  // Modal de produto
+  document.getElementById('productFinishOptions').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-finish]');
+    if (!btn) return;
+    state.modalFinish = btn.dataset.finish;
+    document.querySelectorAll('#productFinishOptions .finish-option').forEach((b) => {
+      b.classList.toggle('active', b === btn);
+    });
+  });
+
+  document.getElementById('modalQtyMinus').addEventListener('click', () => {
+    state.modalQty = Math.max(1, state.modalQty - 1);
+    document.getElementById('modalQtyValue').textContent = state.modalQty;
+  });
+
+  document.getElementById('modalQtyPlus').addEventListener('click', () => {
+    state.modalQty = Math.min(20, state.modalQty + 1);
+    document.getElementById('modalQtyValue').textContent = state.modalQty;
+  });
+
+  document.getElementById('modalAddToCartBtn').addEventListener('click', () => {
+    if (!state.modalProductId) return;
+    addToCart(state.modalProductId, state.modalFinish, state.modalQty);
+    document.getElementById('productModal').hidden = true;
+    openDrawer('cartDrawer');
+  });
+
+  // Filtros
+  document.getElementById('openFilterBtn').addEventListener('click', () => openModal('filterModal'));
+  document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+  document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+  const maxPriceRange = document.getElementById('maxPriceRange');
+  maxPriceRange.addEventListener('input', () => {
+    document.getElementById('maxPriceValue').textContent = formatBRL(Number(maxPriceRange.value));
+  });
+
+  document.getElementById('modalResetFiltersBtn').addEventListener('click', () => {
+    resetAllFilters();
+    document.getElementById('filterModal').hidden = true;
+  });
+
+  document.getElementById('applyFiltersBtn').addEventListener('click', () => {
+    state.sort = document.getElementById('sortSelect').value;
+    state.finishFilter = document.getElementById('finishFilterSelect').value;
+    state.onlyFavorites = document.getElementById('onlyFavoritesCheckbox').checked;
+    state.maxPrice = Number(maxPriceRange.value);
+    renderProducts();
+    document.getElementById('filterModal').hidden = true;
+  });
+
+  // Carrinho ações
+  document.getElementById('cartItems').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cart-action]');
+    if (!btn) return;
+    const [id, finish] = btn.dataset.key.split('__');
+    const item = state.cart.find((c) => c.id === id && c.finish === finish);
+    if (!item) return;
+
+    if (btn.dataset.cartAction === 'inc') item.qty += 1;
+    if (btn.dataset.cartAction === 'dec') {
+      item.qty -= 1;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter((c) => !(c.id === id && c.finish === finish));
       }
-
-      grid.innerHTML = filtered.map((product) => {
-        const entry = state.selected[product.id];
-        const isSelected = Boolean(entry && entry.qty > 0);
-        const qty = isSelected ? entry.qty : 0;
-        const currentFinish = (entry && entry.finish) ? entry.finish : FINISH_OPTIONS[0];
-
-        return `
-          <article class="bow-card ${isSelected ? 'selected' : ''}" data-card-id="${product.id}" aria-selected="${isSelected}">
-            <span class="card-badge">${product.badge}</span>
-            <div class="card-check" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </div>
-            <div class="card-media">
-              <img src="${product.image}" alt="${product.name} - ${product.toneLabel}" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <div class="card-tone-row">
-                <span class="tone-pill">
-                  <span class="tone-dot" style="background:${product.toneColor};"></span>
-                  ${product.toneLabel}
-                </span>
-                <span class="card-size">${product.size}</span>
-              </div>
-
-              <h3 class="card-title">${product.name}</h3>
-              <p class="card-desc">${product.description}</p>
-
-              <div class="finish-group" role="group" aria-label="Escolha o acabamento de ${product.name}">
-                ${FINISH_OPTIONS.map((opt) => `
-                  <button
-                    type="button"
-                    class="finish-btn ${currentFinish === opt ? 'active' : ''}"
-                    data-action="finish"
-                    data-id="${product.id}"
-                    data-finish="${opt}"
-                  >${opt}</button>
-                `).join('')}
-              </div>
-
-              <div class="card-footer">
-                <div class="price-wrap">
-                  <span class="price-label">${isSelected ? `${qty}x no pedido` : 'Unidade'}</span>
-                  <span class="price-value">${formatBRL(product.price)}</span>
-                </div>
-
-                ${isSelected ? `
-                  <div class="qty-stepper" data-stop="true">
-                    <button type="button" class="qty-btn" data-action="dec" data-id="${product.id}" aria-label="Diminuir quantidade">−</button>
-                    <span class="qty-count">${qty}</span>
-                    <button type="button" class="qty-btn" data-action="inc" data-id="${product.id}" aria-label="Aumentar quantidade">+</button>
-                  </div>
-                ` : `
-                  <button type="button" class="btn-select" data-action="toggle" data-id="${product.id}">
-                    + Selecionar
-                  </button>
-                `}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+    }
+    if (btn.dataset.cartAction === 'remove') {
+      state.cart = state.cart.filter((c) => !(c.id === id && c.finish === finish));
     }
 
-    function renderSummary() {
-      const { totalQty, totalValue, items } = getCartStats();
+    saveStorage();
+    renderCart();
+  });
 
-      // Header
-      document.getElementById('headerTotalText').textContent = formatBRL(totalValue);
-      document.getElementById('headerCountBadge').textContent = String(totalQty);
+  document.getElementById('clearCartBtn').addEventListener('click', () => {
+    state.cart = [];
+    state.couponCode = null;
+    state.shipping = null;
+    document.getElementById('couponInput').value = '';
+    document.getElementById('couponFeedback').hidden = true;
+    document.getElementById('cepFeedback').hidden = true;
+    saveStorage();
+    renderCart();
+    showToast('Sacola esvaziada');
+  });
 
-      // Barra flutuante inferior
-      const bar = document.getElementById('floatingBar');
-      if (totalQty > 0) {
-        bar.classList.add('visible');
-      } else {
-        bar.classList.remove('visible');
+  // Nome do cliente no carrinho
+  const customerNameInput = document.getElementById('customerNameInput');
+  const customerNameFeedback = document.getElementById('customerNameFeedback');
+  if (customerNameInput) {
+    customerNameInput.value = state.customerName || '';
+    customerNameInput.addEventListener('input', () => {
+      state.customerName = customerNameInput.value.trim();
+      saveStorage();
+      if (state.customerName) {
+        customerNameInput.classList.remove('input-error');
+        customerNameFeedback.hidden = true;
       }
-      document.getElementById('barCountText').textContent =
-        totalQty === 1 ? '1 laço selecionado' : `${totalQty} laços selecionados`;
-      document.getElementById('barTotalText').textContent = formatBRL(totalValue);
+    });
+  }
 
-      // Drawer total & botão enviar
-      document.getElementById('drawerTotalText').textContent = formatBRL(totalValue);
-      document.getElementById('sendWhatsappBtn').disabled = totalQty === 0;
-      document.getElementById('clearCartBtn').style.display = totalQty > 0 ? 'inline-block' : 'none';
+  // Cupom
+  document.getElementById('applyCouponBtn').addEventListener('click', () => {
+    const code = document.getElementById('couponInput').value.trim().toUpperCase();
+    const feedback = document.getElementById('couponFeedback');
+    feedback.hidden = false;
 
-      // Lista de itens no drawer
-      const listEl = document.getElementById('orderItemsContainer');
-      if (items.length === 0) {
-        listEl.innerHTML = `
-          <div class="empty-state" style="padding:24px 16px;">
-            <p style="font-weight:700;">Sua lista está vazia.</p>
-            <p style="font-size:0.84rem;margin-top:4px;">Volte ao catálogo e toque nos cards para adicionar laços.</p>
-          </div>
-        `;
-      } else {
-        listEl.innerHTML = items.map((item) => `
-          <div class="order-item">
-            <img src="${item.product.image}" alt="${item.product.name}" class="order-thumb" />
-            <div class="order-info">
-              <div class="order-name">${item.product.name}</div>
-              <div class="order-meta">${item.product.toneLabel} • ${item.finish}</div>
-              <div class="order-subtotal">${item.qty}x ${formatBRL(item.product.price)} = ${formatBRL(item.subtotal)}</div>
-            </div>
-            <div class="qty-stepper" style="height:34px;">
-              <button type="button" class="qty-btn" style="width:28px;font-size:1rem;" data-drawer-action="dec" data-id="${item.product.id}">−</button>
-              <span class="qty-count" style="min-width:20px;font-size:0.82rem;">${item.qty}</span>
-              <button type="button" class="qty-btn" style="width:28px;font-size:1rem;" data-drawer-action="inc" data-id="${item.product.id}">+</button>
-            </div>
-            <button type="button" class="order-remove" data-drawer-action="remove" data-id="${item.product.id}" aria-label="Remover item">Remover</button>
-          </div>
-        `).join('');
-      }
-
-      // Prévia da mensagem
-      const previewEl = document.getElementById('messagePreview');
-      const msg = buildWhatsappMessage();
-      previewEl.textContent = msg || 'Selecione pelo menos um laço no catálogo para gerar a lista automática.';
+    if (!code) {
+      state.couponCode = null;
+      feedback.textContent = 'Digite um código de cupom.';
+      renderCart();
+      return;
     }
 
-    function syncFilterChips() {
-      document.querySelectorAll('#categoryFilters .filter-chip').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.category === state.activeCategory);
-      });
-      document.querySelectorAll('.palette-chip').forEach((btn) => {
-        const isActive = state.activeTone === btn.dataset.filterTone;
-        btn.style.outline = isActive ? '2.5px solid #3D0824' : 'none';
-        btn.style.outlineOffset = isActive ? '2px' : '0';
-      });
+    if (COUPONS[code]) {
+      state.couponCode = code;
+      feedback.textContent = `Cupom ${code} aplicado: ${COUPONS[code].label}!`;
+      renderCart();
+    } else {
+      state.couponCode = null;
+      feedback.textContent = 'Cupom inválido. Tente PRIMEIRA10.';
+      renderCart();
+    }
+  });
+
+  // CEP simulado
+  const cepInput = document.getElementById('cepInput');
+  cepInput.addEventListener('input', () => {
+    const digits = cepInput.value.replace(/\D/g, '').slice(0, 8);
+    cepInput.value = digits.length > 5 ? `${digits.slice(0, 5)}-${digits.slice(5)}` : digits;
+  });
+
+  document.getElementById('calcCepBtn').addEventListener('click', () => {
+    const digits = cepInput.value.replace(/\D/g, '');
+    const feedback = document.getElementById('cepFeedback');
+    feedback.hidden = false;
+
+    if (digits.length !== 8) {
+      feedback.textContent = 'Informe um CEP válido com 8 dígitos.';
+      return;
     }
 
-    // ============================================
-    // AÇÕES DE SELEÇÃO
-    // ============================================
-    function toggleProduct(id) {
-      const product = PRODUCTS.find((p) => p.id === id);
-      if (!product) return;
-
-      if (state.selected[id] && state.selected[id].qty > 0) {
-        delete state.selected[id];
-        showToast(`${product.name} removido`);
-      } else {
-        state.selected[id] = {
-          qty: 1,
-          finish: (state.selected[id] && state.selected[id].finish) || FINISH_OPTIONS[0]
-        };
-        showToast(`${product.name} adicionado!`);
-      }
-      saveState();
-      renderCatalog();
-      renderSummary();
+    const prefix = Number(digits.slice(0, 2));
+    let value = 22.90;
+    let days = '5 a 8 dias úteis';
+    if (prefix >= 50 && prefix <= 59) {
+      value = 14.90;
+      days = '2 a 4 dias úteis';
+    } else if (prefix >= 1 && prefix <= 29) {
+      value = 26.90;
+      days = '6 a 9 dias úteis';
     }
 
-    function changeQty(id, delta) {
-      const product = PRODUCTS.find((p) => p.id === id);
-      if (!product) return;
-      const current = state.selected[id] || { qty: 0, finish: FINISH_OPTIONS[0] };
-      const nextQty = current.qty + delta;
+    state.shipping = { cep: cepInput.value, value, days };
+    const { qualifiesFree } = getCartTotals();
+    feedback.textContent = qualifiesFree
+      ? `CEP ${cepInput.value}: Frete grátis · ${days} (estimativa)`
+      : `CEP ${cepInput.value}: ${formatBRL(value)} · ${days} (estimativa)`;
+    renderCart();
+  });
 
-      if (nextQty <= 0) {
-        delete state.selected[id];
-        showToast(`${product.name} removido`);
-      } else {
-        state.selected[id] = { qty: nextQty, finish: current.finish };
-      }
-      saveState();
-      renderCatalog();
-      renderSummary();
-    }
+  // Finalizar WhatsApp e botão flutuante
+  document.getElementById('checkoutWhatsappBtn').addEventListener('click', sendOrderToWhatsApp);
+  document.getElementById('floatingWhatsappBtn').addEventListener('click', (e) => {
+    const msg = state.cart.length > 0
+      ? buildOrderMessage()
+      : 'Olá, Infantilize! Gostaria de tirar uma dúvida sobre os laços.';
+    e.currentTarget.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  });
 
-    function setFinish(id, finish) {
-      if (state.selected[id]) {
-        state.selected[id].finish = finish;
-      } else {
-        // Ao escolher o acabamento, já seleciona o card para facilitar
-        state.selected[id] = { qty: 1, finish };
-        const product = PRODUCTS.find((p) => p.id === id);
-        if (product) showToast(`${product.name} (${finish}) adicionado!`);
-      }
-      saveState();
-      renderCatalog();
-      renderSummary();
-    }
+  // Conta
+  document.getElementById('openAccountBtn').addEventListener('click', () => openModal('accountModal'));
+  document.getElementById('drawerLoginBtn').addEventListener('click', () => openModal('accountModal'));
 
-    // ============================================
-    // EVENT LISTENERS
-    // ============================================
-    function bindEvents() {
-      // Delegação nos cards do catálogo
-      document.getElementById('productGrid').addEventListener('click', (e) => {
-        const btn = e.target.closest('button');
-        if (btn) {
-          const action = btn.dataset.action;
-          const id = btn.dataset.id;
-          if (action === 'finish') {
-            e.stopPropagation();
-            setFinish(id, btn.dataset.finish);
-            return;
-          }
-          if (action === 'inc') {
-            e.stopPropagation();
-            changeQty(id, 1);
-            return;
-          }
-          if (action === 'dec') {
-            e.stopPropagation();
-            changeQty(id, -1);
-            return;
-          }
-          if (action === 'toggle') {
-            e.stopPropagation();
-            toggleProduct(id);
-            return;
-          }
-        }
+  document.querySelectorAll('.account-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      state.accountTab = tab.dataset.tab;
+      document.querySelectorAll('.account-tab').forEach((t) => t.classList.toggle('active', t === tab));
+      const isRegister = state.accountTab === 'register';
+      document.getElementById('nameFieldGroup').hidden = !isRegister;
+      document.getElementById('accountSubmitBtn').textContent = isRegister ? 'Criar conta' : 'Entrar';
+    });
+  });
 
-        const card = e.target.closest('.bow-card');
-        if (card && !e.target.closest('[data-stop="true"]')) {
-          toggleProduct(card.dataset.cardId);
-        }
-      });
+  document.getElementById('accountForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('accountEmail').value.trim();
+    const rawName = document.getElementById('accountName').value.trim();
+    const displayName = rawName || email.split('@')[0];
 
-      // Delegação na lista dentro do drawer
-      document.getElementById('orderItemsContainer').addEventListener('click', (e) => {
-        const btn = e.target.closest('button');
-        if (!btn) return;
-        const action = btn.dataset.drawerAction;
-        const id = btn.dataset.id;
-        if (action === 'inc') changeQty(id, 1);
-        if (action === 'dec') changeQty(id, -1);
-        if (action === 'remove') {
-          delete state.selected[id];
-          saveState();
-          renderCatalog();
-          renderSummary();
-        }
-      });
+    state.user = { name: displayName, email };
+    saveStorage();
+    state.customerName = displayName;
+    const cni = document.getElementById('customerNameInput');
+    if (cni) cni.value = displayName;
+    updateAccountUI();
+    document.getElementById('accountModal').hidden = true;
+    showToast(`Bem-vinda, ${displayName}!`);
+  });
 
-      // Filtros de categoria
-      document.getElementById('categoryFilters').addEventListener('click', (e) => {
-        const chip = e.target.closest('.filter-chip');
-        if (!chip) return;
-        state.activeCategory = chip.dataset.category;
-        state.activeTone = null;
-        syncFilterChips();
-        renderCatalog();
-      });
+  // Rodapé institucional
+  document.querySelectorAll('[data-info-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const data = INFO_CONTENT[btn.dataset.infoModal];
+      if (!data) return;
+      document.getElementById('infoModalTitle').textContent = data.title;
+      document.getElementById('infoModalText').textContent = data.text;
+      openModal('infoModal');
+    });
+  });
+}
 
-      // Filtros da paleta rosa
-      document.querySelectorAll('.palette-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          const tone = chip.dataset.filterTone;
-          state.activeTone = state.activeTone === tone ? null : tone;
-          state.activeCategory = 'todos';
-          syncFilterChips();
-          renderCatalog();
-          document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      });
-
-      // Busca
-      document.getElementById('searchInput').addEventListener('input', (e) => {
-        state.search = e.target.value;
-        renderCatalog();
-      });
-
-      // Abrir/fechar drawer
-      const drawer = document.getElementById('orderDrawer');
-      const openDrawer = () => drawer.classList.add('open');
-      const closeDrawer = () => drawer.classList.remove('open');
-
-      document.getElementById('openDrawerHeader').addEventListener('click', openDrawer);
-      document.getElementById('openDrawerHero').addEventListener('click', openDrawer);
-      document.getElementById('openDrawerBar').addEventListener('click', openDrawer);
-      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
-      drawer.addEventListener('click', (e) => {
-        if (e.target === drawer) closeDrawer();
-      });
-
-      // Campos do formulário no drawer
-      const nameInput = document.getElementById('customerName');
-      const noteInput = document.getElementById('customerNote');
-
-      nameInput.value = state.customerName;
-      noteInput.value = state.customerNote;
-
-      nameInput.addEventListener('input', (e) => {
-        state.customerName = e.target.value;
-        saveState();
-        renderSummary();
-      });
-      noteInput.addEventListener('input', (e) => {
-        state.customerNote = e.target.value;
-        saveState();
-        renderSummary();
-      });
-
-      // Ações finais
-      document.getElementById('quickSendWpp').addEventListener('click', openWhatsappOrder);
-      document.getElementById('sendWhatsappBtn').addEventListener('click', openWhatsappOrder);
-      document.getElementById('copyOrderBtn').addEventListener('click', copyOrderText);
-      document.getElementById('clearCartBtn').addEventListener('click', () => {
-        state.selected = {};
-        saveState();
-        renderCatalog();
-        renderSummary();
-        showToast('Lista limpa');
-      });
-
-      // Fechar drawer com ESC
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && drawer.classList.contains('open')) {
-          closeDrawer();
-        }
-      });
-    }
-
-    // ============================================
-    // INICIALIZAÇÃO
-    // ============================================
-    loadState();
-    syncFilterChips();
-    renderCatalog();
-    renderSummary();
-    bindEvents();
+// Inicialização
+document.addEventListener('DOMContentLoaded', () => {
+  loadStorage();
+  renderCategories();
+  renderProducts();
+  renderCart();
+  updateAccountUI();
+  bindEvents();
+});

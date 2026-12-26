@@ -1,288 +1,522 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lê Laços</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infantilize — Laços, Tiaras e Acessórios Infantis</title>
+  <meta name="description" content="Loja infantil artesanal de laços, faixinhas, tiaras, parzinhos e kits RN feitos com carinho.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="top-strip">
-    Feitos à mão sob encomenda • Escolha seus laços e envie o pedido direto no WhatsApp
+  <!-- Barra de anúncio discreta -->
+  <div class="announcement-bar" role="status">
+    <span>Frete grátis acima de R$ 150,00 · Cupom <strong>PRIMEIRA10</strong> · WhatsApp: <a href="https://wa.me/5583998007192?text=Ol%C3%A1%2C%20Infantilize!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" class="announcement-link">(83) 99800-7192</a></span>
   </div>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="#topo" class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M12 12C9.5 8.5 5 6.5 3.5 9C2 11.5 6 14 12 12Z" fill="#FCE7F3" />
-            <path d="M12 12C14.5 8.5 19 6.5 20.5 9C22 11.5 18 14 12 12Z" fill="#FBCFE8" />
-            <path d="M11 12.8L7.5 19.5L10 18.2L12 13.4Z" fill="#F9A8D4" />
-            <path d="M13 12.8L16.5 19.5L14 18.2L12 13.4Z" fill="#F472B6" />
-            <circle cx="12" cy="12" r="2.2" fill="#FFFFFF" />
+  <!-- Cabeçalho fixo (Mobile + Desktop) -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button class="icon-btn menu-btn" id="openMenuBtn" type="button" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="6.5" x2="21" y2="6.5"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17.5" x2="21" y2="17.5"></line>
           </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">Lê Laços</span>
-          <span class="brand-sub">Laços Artesanais</span>
-        </div>
-      </a>
+        </button>
 
-      <nav class="header-nav" aria-label="Navegação principal">
-        <a href="#paleta">Paleta Rosa</a>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#como-funciona">Diferenciais</a>
+        <a href="#topo" class="brand-logo" id="logoLink" aria-label="Infantilize - Início">
+          <span class="brand-tile" aria-hidden="true">
+            <svg viewBox="0 0 56 56" width="40" height="40">
+              <defs>
+                <radialGradient id="blushBg" cx="35%" cy="30%" r="80%">
+                  <stop offset="0%" stop-color="#fdf0f3"></stop>
+                  <stop offset="60%" stop-color="#f7dce3"></stop>
+                  <stop offset="100%" stop-color="#f2e6de"></stop>
+                </radialGradient>
+              </defs>
+              <rect width="56" height="56" rx="10" fill="url(#blushBg)"></rect>
+              <circle cx="28" cy="28" r="21" fill="none" stroke="#c5a253" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.85"></circle>
+              <path d="M16 14 L17 16 L19 16.5 L17 17 L16 19 L15 17 L13 16.5 L15 16 Z" fill="#c5a253" opacity="0.7"></path>
+              <path d="M40 37 L40.8 38.5 L42.5 39 L40.8 39.5 L40 41 L39.2 39.5 L37.5 39 L39.2 38.5 Z" fill="#c5a253" opacity="0.7"></path>
+              <text x="28" y="31" text-anchor="middle" fill="#9a7629" font-family="'Great Vibes', 'Cormorant Garamond', cursive" font-size="13.5" font-weight="400">Infantilize</text>
+            </svg>
+          </span>
+          <span class="brand-wordmark">Infantilize</span>
+        </a>
+      </div>
+
+      <!-- Navegação horizontal apenas em telas maiores -->
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <button type="button" class="desktop-nav-link" data-nav-category="Todos">Início</button>
+        <button type="button" class="desktop-nav-link" data-nav-category="Laços">Laços</button>
+        <button type="button" class="desktop-nav-link" data-nav-category="Faixinhas">Faixinhas</button>
+        <button type="button" class="desktop-nav-link" data-nav-category="Tiaras">Tiaras</button>
+        <button type="button" class="desktop-nav-link" data-nav-category="Coleção Festas">Festas</button>
+        <button type="button" class="desktop-nav-link" data-nav-category="Kits RN">Kits RN</button>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn-header-bag" id="openDrawerHeader" aria-label="Abrir lista de laços">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
+        <button class="icon-btn" id="toggleSearchBtn" type="button" aria-label="Buscar produtos" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
           </svg>
-          <span id="headerTotalText">R$ 0,00</span>
-          <span class="bag-badge" id="headerCountBadge">0</span>
         </button>
+
+        <button class="icon-btn" id="openAccountBtn" type="button" aria-label="Entrar na conta">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <circle cx="12" cy="9.5" r="3"></circle>
+            <path d="M6.8 18.2c1.2-2.4 3.1-3.4 5.2-3.4s4 1 5.2 3.4"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn cart-btn" id="openCartBtn" type="button" aria-label="Abrir sacola de compras">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 8h14l1 12H4L5 8z"></path>
+            <path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de busca expansível -->
+    <div class="search-panel" id="searchPanel" hidden>
+      <div class="container search-panel-inner">
+        <div class="search-input-wrap">
+          <svg class="search-inline-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Buscar laço, tiara, faixinha, kit RN..." autocomplete="off">
+          <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="Limpar busca" hidden>&times;</button>
+        </div>
+        <button type="button" class="btn-text-gold" id="closeSearchBtn">Fechar</button>
       </div>
     </div>
   </header>
 
-  <main id="topo">
-    <!-- HERO -->
-    <section class="hero">
+  <main>
+    <!-- Banner principal responsivo -->
+    <section class="hero-section">
       <div class="container">
         <div class="hero-card">
-          <div class="hero-media">
-            <img src="images/hero-lacos.jpg" alt="Coleção de laços artesanais em degradê de tons de rosa" />
-            <div class="hero-palette-pill">
-              <span class="swatch-row">
-                <span class="swatch-dot" style="background:#3D0824;"></span>
-                <span class="swatch-dot" style="background:#831843;"></span>
-                <span class="swatch-dot" style="background:#DB2777;"></span>
-                <span class="swatch-dot" style="background:#F472B6;"></span>
-                <span class="swatch-dot" style="background:#FCE7F3;"></span>
-              </span>
-              Degradê Rosa
-            </div>
-          </div>
-
+          <img src="images/hero-banner.jpg" alt="Laços delicados em tons pastel e menina com laço azul no balanço" class="hero-bg-img">
+          <div class="hero-overlay"></div>
           <div class="hero-content">
-            <span class="eyebrow">Coleção Encanto em Rosa</span>
-            <h1 class="hero-title">Cada laço conta uma <span>história delicada</span></h1>
-            <p class="hero-desc">
-              Escolha seus modelos favoritos em tons que vão do vinho rosé profundo ao blush pérola. Ao tocar nos cards, o valor soma na hora para você enviar a lista prontinha no WhatsApp.
-            </p>
+            <span class="hero-eyebrow">Feitos à mão com carinho</span>
+            <h1 class="hero-title">Nova Coleção<br>Encanto &amp; Delicadeza</h1>
+            <p class="hero-subtitle">Laços, tiaras, faixinhas RN e kits especiais pensados para cada fase da infância.</p>
             <div class="hero-cta-row">
-              <a href="#catalogo" class="btn-primary">Escolher meus laços</a>
-              <button type="button" class="btn-secondary" id="openDrawerHero">Ver meu pedido</button>
-            </div>
-
-            <div class="hero-steps">
-              <div class="step-mini">
-                <span class="step-num">1</span>
-                <span class="step-label">Toque nos cards</span>
-              </div>
-              <div class="step-mini">
-                <span class="step-num">2</span>
-                <span class="step-label">Some o valor</span>
-              </div>
-              <div class="step-mini">
-                <span class="step-num">3</span>
-                <span class="step-label">Envie no WhatsApp</span>
-              </div>
+              <button type="button" class="btn-blush hero-btn" id="heroShopBtn">Ver coleção</button>
+              <button type="button" class="btn-outline-soft hero-btn-secondary" id="heroFestasBtn">Coleção Festas</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PALETA ROSA INTERATIVA -->
-    <section class="palette-section" id="paleta">
+    <!-- Categorias em pills horizontais (como no print mobile) -->
+    <section class="categories-section" aria-label="Categorias de produtos">
       <div class="container">
-        <div class="palette-bar">
-          <div class="palette-title">
-            <span>Nossa paleta de rosas</span>
-            <span style="font-size:0.7rem;color:var(--rose-600);">Toque para filtrar</span>
-          </div>
-          <div class="palette-swatches">
-            <button type="button" class="palette-chip" data-filter-tone="Vinho Rosé" title="Vinho Rosé" style="background:#5E0F37;"></button>
-            <button type="button" class="palette-chip" data-filter-tone="Framboesa" title="Framboesa Real" style="background:#9D174D;"></button>
-            <button type="button" class="palette-chip" data-filter-tone="Fúcsia" title="Fúcsia Intenso" style="background:#DB2777;"></button>
-            <button type="button" class="palette-chip" data-filter-tone="Rosê Antigo" title="Rosê Antigo" style="background:#D995A8;"></button>
-            <button type="button" class="palette-chip" data-filter-tone="Degradê" title="Degradê Baby" style="background:#F472B6;"></button>
-            <button type="button" class="palette-chip" data-filter-tone="Blush" title="Blush Pérola" style="background:#FBCFE8;"></button>
-          </div>
-          <div class="palette-legend">
-            <span>Mais escuro</span>
-            <span>Tons médios</span>
-            <span>Mais claro</span>
-          </div>
-        </div>
+        <div class="category-pills" id="categoryPills"></div>
       </div>
     </section>
 
-    <!-- CATÁLOGO -->
+    <!-- Cabeçalho da vitrine + botão de filtro circular -->
     <section class="catalog-section" id="catalogo">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Nosso Catálogo</h2>
-          <p class="section-subtitle">Selecione quantos laços desejar e personalize o acabamento (bico de pato, faixinha ou xuxinha).</p>
-        </div>
-
-        <div class="controls-wrap">
-          <div class="search-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="search" id="searchInput" class="search-input" placeholder="Buscar por nome, tecido ou tom..." aria-label="Buscar laços" />
+        <div class="catalog-header">
+          <div>
+            <h2 class="catalog-title" id="catalogTitle">Todos os produtos</h2>
+            <p class="catalog-count" id="catalogCount">12 produtos</p>
           </div>
-
-          <div class="filter-scroll" id="categoryFilters" role="tablist" aria-label="Filtrar por categoria">
-            <button type="button" class="filter-chip active" data-category="todos">Todos</button>
-            <button type="button" class="filter-chip" data-category="veludo">Veludo & Festa</button>
-            <button type="button" class="filter-chip" data-category="cetim">Cetim & Clássicos</button>
-            <button type="button" class="filter-chip" data-category="organza">Organza & Delicados</button>
-            <button type="button" class="filter-chip" data-category="baby">Linha Baby</button>
+          <div class="catalog-controls">
+            <button type="button" class="active-filter-chip" id="resetFiltersBtn" hidden>
+              Limpar filtros &times;
+            </button>
+            <button type="button" class="filter-circle-btn" id="openFilterBtn" aria-label="Filtrar e ordenar produtos">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 5 21 5 14 13 14 19 10 21 10 13 3 5"></polygon>
+              </svg>
+            </button>
           </div>
         </div>
 
-        <div class="hint-bar">
-          <span><strong>Dica rápida:</strong> toque em qualquer card para selecionar e acumular no total.</span>
-          <span id="resultsCount">6 modelos</span>
-        </div>
+        <!-- Grade de produtos: 2 col mobile, 3 col tablet, 4 col desktop -->
+        <div class="products-grid" id="productsGrid"></div>
 
-        <div class="product-grid" id="productGrid"></div>
+        <!-- Estado vazio -->
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-state-title">Nenhum produto encontrado</p>
+          <p class="empty-state-text">Tente outro termo de busca ou limpe os filtros para ver todo o catálogo.</p>
+          <button type="button" class="btn-blush" id="emptyResetBtn">Ver todos os produtos</button>
+        </div>
       </div>
     </section>
 
-    <!-- DIFERENCIAIS -->
-    <section class="features-section" id="como-funciona">
-      <div class="container">
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-            </div>
-            <div>
-              <div class="feature-title">Produção Artesanal</div>
-              <div class="feature-desc">Cada laço é montado à mão com acabamento delicado e fitas selecionadas.</div>
-            </div>
+    <!-- Faixa de diferenciais (fica linda em mobile e desktop) -->
+    <section class="benefits-section" aria-label="Diferenciais da loja">
+      <div class="container benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-4.5-9.5-9C.7 8.4 2.7 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 4.1 0 6.1 3.9 4.3 7.5-2.5 4.5-9.5 9-9.5 9z"></path>
+            </svg>
           </div>
+          <h3>Acabamento Artesanal</h3>
+          <p>Fitas selecionadas, meia de seda macia e bico de pato forrado para não machucar.</p>
+        </div>
 
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-            </div>
-            <div>
-              <div class="feature-title">Do Seu Jeito</div>
-              <div class="feature-desc">Escolha entre bico de pato antideslizante, faixinha de seda ou xuxinha.</div>
-            </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="14" height="10" rx="1.5"></rect>
+              <path d="M16 10h3.5L22 13v4h-6z"></path>
+              <circle cx="7" cy="18.5" r="1.5"></circle>
+              <circle cx="18.5" cy="18.5" r="1.5"></circle>
+            </svg>
           </div>
+          <h3>Envio para todo o Brasil</h3>
+          <p>Embalagem perfumada e protegida, pronta para presentear com carinho.</p>
+        </div>
 
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-              </svg>
-            </div>
-            <div>
-              <div class="feature-title">Pedido Direto no WhatsApp</div>
-              <div class="feature-desc">Sua lista já vai organizada com modelo, acabamento, quantidade e valor total.</div>
-            </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
           </div>
+          <h3>Pedido no WhatsApp</h3>
+          <p>Finalize sua sacola em segundos e combine detalhes diretamente com a loja.</p>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Rodapé fiel ao print -->
   <footer class="site-footer">
-    <div class="footer-brand"> Lê Laços</div>
-    <p class="footer-text">Laços feitos com carinho em todas as tonalidades para deixar cada momento ainda mais especial.</p>
-    <p class="footer-copy"> Lê Laços</p>
+    <div class="container footer-inner">
+      <div class="footer-social">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="instagram-btn" aria-label="Instagram Infantilize">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
+          </svg>
+        </a>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-info-modal="sobre">Sobre</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-modal="envio">Envios e Prazos</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-modal="trocas">Trocas</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-modal="contato">Contato</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Atendimento</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <polyline points="3 7 12 13 21 7"></polyline>
+              </svg>
+              <span>contato@infantilize.com.br</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <a href="https://wa.me/5583998007192?text=Ol%C3%A1%2C%20Infantilize!%20Gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer" class="footer-phone-link">(83) 99800-7192 (WhatsApp)</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15.5 14"></polyline>
+              </svg>
+              <span>Seg a Sáb · 09h às 18h</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Segurança</h4>
+          <div class="trust-badges">
+            <span class="trust-badge">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+                <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+              </svg>
+              SSL Seguro
+            </span>
+            <span class="trust-badge">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+              Compra Protegida
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Infantilize · Todos os direitos reservados</p>
+        <p class="footer-note">Modelo demonstrativo em HTML, CSS e JavaScript</p>
+      </div>
+    </div>
   </footer>
 
-  <!-- BARRA FLUTUANTE INFERIOR (MOBILE-FIRST) -->
-  <div class="floating-bar" id="floatingBar" aria-live="polite">
-    <div class="floating-inner">
-      <div class="floating-summary">
-        <span class="floating-count" id="barCountText">0 laços selecionados</span>
-        <span class="floating-total" id="barTotalText">R$ 0,00</span>
+  <!-- Botão flutuante do WhatsApp (rosa claro como no print) -->
+  <a href="https://wa.me/5583998007192?text=Ol%C3%A1%2C%20Infantilize!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20os%20la%C3%A7os." target="_blank" rel="noopener noreferrer" class="floating-whatsapp" id="floatingWhatsappBtn" aria-label="Falar pelo WhatsApp (83) 99800-7192" title="WhatsApp: (83) 99800-7192">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+  </a>
+
+  <!-- Overlay global -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Menu lateral (Drawer fiel ao segundo print!) -->
+  <aside class="nav-drawer" id="navDrawer" aria-label="Menu de categorias" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="brand-tile" aria-hidden="true">
+        <svg viewBox="0 0 56 56" width="42" height="42">
+          <rect width="56" height="56" rx="10" fill="url(#blushBg)"></rect>
+          <circle cx="28" cy="28" r="21" fill="none" stroke="#c5a253" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.85"></circle>
+          <text x="28" y="31" text-anchor="middle" fill="#9a7629" font-family="'Great Vibes', 'Cormorant Garamond', cursive" font-size="13.5">Infantilize</text>
+        </svg>
+      </span>
+      <button type="button" class="icon-btn" id="closeMenuBtn" aria-label="Fechar menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" id="drawerNav"></nav>
+
+    <div class="drawer-footer">
+      <button type="button" class="drawer-login-btn" id="drawerLoginBtn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9.5"></circle>
+          <circle cx="12" cy="9.5" r="3"></circle>
+          <path d="M6.8 18.2c1.2-2.4 3.1-3.4 5.2-3.4s4 1 5.2 3.4"></path>
+        </svg>
+        <span id="drawerAccountLabel">Entrar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Carrinho / Sacola lateral -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Sacola de compras" aria-hidden="true">
+    <div class="drawer-header border-bottom">
+      <h2 class="drawer-title">Sua Sacola (<span id="cartDrawerCount">0</span>)</h2>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Fechar sacola">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-free-shipping" id="shippingProgressWrap">
+      <p id="shippingProgressText">Faltam R$ 150,00 para frete grátis!</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingProgressFill" style="width: 0%"></div>
       </div>
-      <div class="floating-actions">
-        <button type="button" class="btn-review" id="openDrawerBar">Ver lista</button>
-        <button type="button" class="btn-wpp-bar" id="quickSendWpp">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.31-1.95 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
-          </svg>
-          Enviar
-        </button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-customer-row">
+        <label for="customerNameInput" class="cart-field-label">Nome do cliente</label>
+        <input type="text" id="customerNameInput" placeholder="Digite seu nome para o pedido" maxlength="60" autocomplete="name">
+        <p class="name-feedback" id="customerNameFeedback" hidden></p>
+      </div>
+
+      <div class="cart-coupon-row">
+        <input type="text" id="couponInput" placeholder="Cupom (ex: PRIMEIRA10)" maxlength="20">
+        <button type="button" class="btn-outline-soft btn-sm" id="applyCouponBtn">Aplicar</button>
+      </div>
+      <p class="coupon-feedback" id="couponFeedback" hidden></p>
+
+      <div class="cart-cep-row">
+        <input type="text" id="cepInput" placeholder="CEP para frete (ex: 58308-000)" maxlength="9" inputmode="numeric">
+        <button type="button" class="btn-outline-soft btn-sm" id="calcCepBtn">Calcular</button>
+      </div>
+      <p class="cep-feedback" id="cepFeedback" hidden></p>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">R$ 0,00</span>
+        </div>
+        <div class="summary-row discount-row" id="discountRow" hidden>
+          <span>Desconto</span>
+          <span id="cartDiscount">- R$ 0,00</span>
+        </div>
+        <div class="summary-row" id="shippingRow" hidden>
+          <span>Frete estimado</span>
+          <span id="cartShipping">R$ 0,00</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-blush btn-block" id="checkoutWhatsappBtn">
+        Finalizar no WhatsApp · (83) 99800-7192
+      </button>
+      <button type="button" class="btn-text-muted btn-block" id="clearCartBtn">
+        Esvaziar sacola
+      </button>
+    </div>
+  </aside>
+
+  <!-- Modal de Filtros e Ordenação -->
+  <div class="modal" id="filterModal" role="dialog" aria-modal="true" aria-labelledby="filterModalTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="filterModalTitle">Filtrar e ordenar</h3>
+        <button type="button" class="icon-btn" data-close-modal="filterModal" aria-label="Fechar filtros">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="sortSelect">Ordenar por</label>
+          <select id="sortSelect">
+            <option value="featured">Destaques</option>
+            <option value="price_asc">Menor preço</option>
+            <option value="price_desc">Maior preço</option>
+            <option value="name_asc">Nome (A–Z)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="finishFilterSelect">Acabamento</label>
+          <select id="finishFilterSelect">
+            <option value="all">Todos os acabamentos</option>
+            <option value="Bico de pato">Bico de pato</option>
+            <option value="Faixinha RN">Faixinha RN</option>
+            <option value="Tiara">Tiara</option>
+            <option value="Xuxinha">Xuxinha</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="onlyFavoritesCheckbox">
+            <span>Mostrar apenas meus favoritos</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="maxPriceRange">Preço máximo: <strong id="maxPriceValue">R$ 80,00</strong></label>
+          <input type="range" id="maxPriceRange" min="15" max="80" step="5" value="80">
+        </div>
+      </div>
+      <div class="modal-footer-row">
+        <button type="button" class="btn-outline-soft" id="modalResetFiltersBtn">Limpar</button>
+        <button type="button" class="btn-blush" id="applyFiltersBtn">Aplicar filtros</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL / DRAWER DE REVISÃO E ENVIO NO WHATSAPP -->
-  <div class="drawer-backdrop" id="orderDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading">
-    <div class="drawer-panel">
-      <div class="drawer-header">
-        <h3 class="drawer-title" id="drawerHeading">Lista para Produção</h3>
-        <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Fechar">×</button>
-      </div>
+  <!-- Modal de Detalhes do Produto -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle" hidden>
+    <div class="modal-card modal-product">
+      <button type="button" class="modal-close-float" data-close-modal="productModal" aria-label="Fechar detalhes">&times;</button>
+      <div class="product-modal-grid">
+        <div class="product-modal-media">
+          <img id="productModalImg" src="" alt="">
+          <span class="product-badge" id="productModalBadge"></span>
+        </div>
+        <div class="product-modal-info">
+          <p class="product-modal-cat" id="productModalCat"></p>
+          <h3 id="productModalTitle"></h3>
+          <p class="product-modal-price" id="productModalPrice"></p>
+          <p class="product-modal-desc" id="productModalDesc"></p>
 
-      <div class="drawer-body">
-        <div id="orderItemsContainer" class="order-list"></div>
-
-        <div class="form-card">
-          <div class="form-card-title">Detalhes do Pedido</div>
-          <div class="field">
-            <label for="customerName">Seu nome</label>
-            <input type="text" id="customerName" placeholder="Ex.: Maria Clara" />
-          </div>
-          <div class="field">
-            <label for="customerNote">Observações (opcional)</label>
-            <textarea id="customerNote" rows="2" placeholder="Ex.: para presente, precisar até sexta-feira..."></textarea>
+          <div class="form-group">
+            <label>Escolha o acabamento</label>
+            <div class="finish-options" id="productFinishOptions"></div>
           </div>
 
-        </div>
-
-        <div class="form-card">
-          <div class="form-card-title">Prévia da mensagem no WhatsApp</div>
-          <div class="msg-preview" id="messagePreview">Selecione pelo menos um laço no catálogo para gerar a lista automática.</div>
-        </div>
-
-        <button type="button" class="btn-clear-cart" id="clearCartBtn">Limpar todos os itens selecionados</button>
-      </div>
-
-      <div class="drawer-footer">
-        <div class="total-row">
-          <span>Total acumulado</span>
-          <strong id="drawerTotalText">R$ 0,00</strong>
-        </div>
-        <div class="drawer-btn-row">
-          <button type="button" class="btn-secondary" id="copyOrderBtn" style="padding:12px 14px;">Copiar</button>
-          <button type="button" class="btn-send-wpp" id="sendWhatsappBtn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.31-1.95 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
-            </svg>
-            Enviar Lista no WhatsApp
-          </button>
+          <div class="product-qty-action">
+            <div class="qty-stepper">
+              <button type="button" id="modalQtyMinus" aria-label="Diminuir quantidade">&minus;</button>
+              <span id="modalQtyValue">1</span>
+              <button type="button" id="modalQtyPlus" aria-label="Aumentar quantidade">+</button>
+            </div>
+            <button type="button" class="btn-blush btn-flex" id="modalAddToCartBtn">Adicionar à sacola</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- TOAST -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Modal Entrar / Conta -->
+  <div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="accountModalTitle">Minha Conta</h3>
+        <button type="button" class="icon-btn" data-close-modal="accountModal" aria-label="Fechar conta">&times;</button>
+      </div>
+      <div class="modal-body" id="accountModalBody">
+        <div class="account-tabs">
+          <button type="button" class="account-tab active" data-tab="login">Entrar</button>
+          <button type="button" class="account-tab" data-tab="register">Criar conta</button>
+        </div>
+        <form id="accountForm">
+          <div class="form-group" id="nameFieldGroup" hidden>
+            <label for="accountName">Seu nome</label>
+            <input type="text" id="accountName" placeholder="Ex: Maria Clara">
+          </div>
+          <div class="form-group">
+            <label for="accountEmail">E-mail</label>
+            <input type="email" id="accountEmail" placeholder="voce@exemplo.com" required>
+          </div>
+          <div class="form-group">
+            <label for="accountPassword">Senha</label>
+            <input type="password" id="accountPassword" placeholder="••••••••" minlength="4" required>
+          </div>
+          <p class="form-hint">Simulação local: seus dados ficam salvos apenas neste navegador.</p>
+          <button type="submit" class="btn-blush btn-block" id="accountSubmitBtn">Entrar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Institucional (Sobre, Envios, Trocas, Contato) -->
+  <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">Informações</h3>
+        <button type="button" class="icon-btn" data-close-modal="infoModal" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="infoModalText"></p>
+      </div>
+      <div class="modal-footer-row single">
+        <button type="button" class="btn-blush" data-close-modal="infoModal">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notificações -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
